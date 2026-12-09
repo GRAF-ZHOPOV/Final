@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Feedback</title>
+        <link rel="stylesheet" href="css/sign.css">
+        <style>
+            main {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 20px 95px 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="Jungle.html">Homepage</a>
+                <a href="MeetTheLeaders.html">Meet The Leaders</a>
+                <a href="treeHouzBookings.html">Bookings</a>
+                <a href="membership.html">Membership</a>
+                <a href="signup.html">Sign-up Form</a>
+                <p>Feedback</p>
+            </nav>
+        </header>
+        <main>
+            <form class="feedback" id="feedbackForm">
+                <h1 class="feedback-title">Feedback Form:</h1> <br>
+
+                <div class="textbox">
+                    <input type="text" name="fname" placeholder="First Name:*" required><br>
+                </div>
+                <div class="textbox">
+                    <input type="text" name="lname" placeholder="Last Name:*" required><br>
+                </div>
+                <div class="textbox">
+                    <input type="email" name="mail" placeholder="Email Address:*" required><br>
+                </div>
+                <fieldset>
+                    <p> Are you going to recommend this gym to your friends? </p>
+                    <div class="radiobutton">
+                        <label for="yes"><input type="radio" id="yes" name="recommend" value="yes" required>
+                        Yes</label>
+                        <label for="no"><input type="radio" id="no" name="recommend" value="no">
+                        No</label>
+                    </div>
+                    <p>How much on a scale of 0 to 10 would you rate this gym?</p>
+                    <div>
+                        0<input type="range" min="0" max="10" value="5" name="rating">10
+                    </div><br>
+                    <div>
+                        <p>Any comments or suggestions?</p>
+                        <textarea name="comment" cols="50" rows="8"></textarea>
+                    </div>
+                </fieldset>
+                <small>Your email and phone number will be used to accommodate your membership.</small>
+                <input type="submit" name="submit" value="Submit">
+                <input type="reset" name="reset" value="Reset the form">  
+            </form>
+        </main>
+        <footer>
+            <div>
+                <a href="https://www.instagram.com/treehouzperformance/"><img src="img/instaLogo.png" alt="Instagram Image" width="30"></a>
+                <a href="https://www.youtube.com/@JungleBoyz55"><img src="img/YouTLogo.png" alt="YouTube Image" width="35"></a>
+                <a href="https://www.facebook.com/mannieogletrees.thp"><img src="img/FBLogo.png" alt="Facebook Image" width="30"></a>
+                <a href="https://www.tiktok.com/@treehouzperformance?lang=en-GB"><img src="img/TTLogo.png" alt="TikTok Image" width="30"></a>
+            </div>
+            <div>
+                <p>&copy; 2026 Tree Houz Performance. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+            import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+            const firebaseConfig = {
+              apiKey: "AIzaSyBFbtUcBxmD6KKLDreni61zuj_01Dpmpvo",
+              authDomain: "treehouze-31678.firebaseapp.com",
+              projectId: "treehouze-31678",
+              storageBucket: "treehouze-31678.firebasestorage.app",
+              messagingSenderId: "692679325297",
+              appId: "1:692679325297:web:c30fd6af33cb8b04334dd0",
+              measurementId: "G-PX290YTFDY"
+            };
+
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+
+            const feedbackForm = document.getElementById('feedbackForm');
+
+            feedbackForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(feedbackForm);
+                
+                try {
+                    await addDoc(collection(db, "feedback"), {
+                        firstName: formData.get('fname'),
+                        lastName: formData.get('lname'),
+                        email: formData.get('mail'),
+                        recommend: formData.get('recommend') || "Not answered",
+                        rating: Number(formData.get('rating')),
+                        comment: formData.get('comment'),
+                        submittedAt: serverTimestamp()
+                    });
+
+                    alert("Thank you! Your feedback has been submitted.");
+                    feedbackForm.reset();
+                } catch (error) {
+                    console.error("Error adding document: ", error);
+                    alert("Something went wrong. Please try again.");
+                }
+            });
+        </script>
+    </body>
+</html>

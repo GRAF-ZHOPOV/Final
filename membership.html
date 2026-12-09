@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Membership Options</title>
+        <link rel="stylesheet" href="css/sign.css">
+        <!-- <link href="https://googleapis.com" rel="stylesheet"> -->
+        <style>
+            main {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 25px;
+              padding: 105px 30px 95px 30px;
+              height: calc(123vh);
+            }
+            main h1{
+                font-weight: 300;
+                font-size: 2.8rem;
+                position: absolute;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                text-align: center;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            }
+            /* Dark Slate Cards matching Leader Cards */
+            main section {
+              display: flex;
+              flex-direction: column;
+              background-color: #4a5759;
+              border-radius: 12px;
+              padding: 30px;
+              box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+              cursor: pointer;
+              transition: transform 0.2s, background-color 0.2s;
+              border:3px solid #000000;
+            }
+            main section h2{
+                font-family: 'Oswald', sans-serif;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                text-shadow: 1px 1px 2px #212529;
+            }
+
+            main section:hover {
+              background-color: #3d484a;
+              transform: translateY(-4px);
+              border-color:#ffffff;
+            }
+
+            .container {
+              display: flex;
+              flex-direction: column;
+              height: 100%;
+            }
+
+            main section h2 {
+              text-align: center;
+              font-size: 1.6rem;
+              color: #ffffff;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+              padding-bottom: 12px;
+            }
+
+            /* Full-Card Benefits on Hover */
+            main section ul {
+              display:flex;
+              flex-direction: column;
+              justify-content: flex-start;
+              flex: 1;
+              font-size: 1.15rem;
+              line-height: 1.6;
+              padding-left: 20px;
+              margin-top: 15px;
+              gap:20px;
+            }
+            main section ul ul {
+              display: block;
+              margin-top: 8px;
+              font-size: 1rem;
+              color: #e2e8f0;
+            }
+            .price-tag{
+                margin-top: auto;
+                align-self: center;
+                background-color: #212529;
+                color:#ffffff;
+                border: 2px solid #ffffff;
+                border-radius: 8px;
+                padding:10px 30px;
+                font-family: 'Oswald', sans-serif;
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="Jungle.html">Homepage</a>
+                <a href="MeetTheLeaders.html">Meet The Leaders</a>
+                <a href="treeHouzBookings.html">Bookings</a>
+                <p>Membership</p>
+                <a href="signup.html">Sign-up Form</a>
+                <a href="feedback.html">Feedback</a>
+            </nav>
+        </header>
+        <main>
+            <h1>Membership Plans</h1>
+            <section id="prey">
+                <div class="container">
+                    <h2 id="membertype">Prey</h2><br>
+                    <ul>
+                        <li>Sessions: 1-2 per week</li>
+                        <li>Core Perks:
+                            <ul>
+                                <li>Community Access</li>
+                                <li>Bring a friend for a free trial</li>
+                                <li>Constant Motivation</li>
+                                <li>Staying Active</li>
+                            </ul>
+                        </li>
+                    </ul><br>
+                    <p class="price-tag">$100 / month</p>
+                </div>
+            </section>
+            <section id="pred">
+                <div class="container">
+                    <h2 id="membertype">Predator</h2><br>
+                    <ul>
+                        <li>Sessions: ~3 per week</li>
+                        <li>Core Perks: Everything in Prey</li>
+                        <li>Added Perks:</li>
+                            <ul>
+                                <li>Field Access</li>
+                                <li>Ice Baths</li>
+                                <li>Jungle Juice</li>
+                                <li>Steady Progress with Weight Goals</li>
+                                <li>Meal Plans</li>
+                            </ul>
+                    </ul><br>
+                    <p class="price-tag">$125 / month</p>
+                </div>
+            </section>
+            <section id="kotj">
+                <div class="container">
+                    <h2 id="membertype">KOTJ &#40;King Of The Jungle&#41;</h2><br>
+                    <ul>
+                        <li>Sessions: Unlimited</li>
+                        <li>Core Perks: Everything in Prey and Predator</li>
+                        <li>Added Perks:</li>
+                            <ul>
+                                <li>Personalized Meal Plans</li>
+                                <li>Sauna</li>
+                                <li>Jungle Photo Shoots</li>
+                                <li>One-on-One Sessions</li>
+                                <li>Monthly Workout Packages</li>
+                            </ul>
+                    </ul><br>
+                    <p class="price-tag">$180 / month</p>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div>
+                <a href="https://www.instagram.com/treehouzperformance/"><img src="img/instaLogo.png" alt="Instagram Image" width="30"></a>
+                <a href="https://www.youtube.com/@JungleBoyz55"><img src="img/YouTLogo.png" alt="YouTube Image" width="35"></a>
+                <a href="https://www.facebook.com/mannieogletrees.thp"><img src="img/FBLogo.png" alt="Facebook Image" width="30"></a>
+                <a href="https://www.tiktok.com/@treehouzperformance?lang=en-GB"><img src="img/TTLogo.png" alt="TikTok Image" width="30"></a>
+            </div>
+            <div>
+                <p>&copy; 2026 Tree Houz Performance. All rights reserved.</p>
+            </div>
+        </footer>
+    </body>
+</html>

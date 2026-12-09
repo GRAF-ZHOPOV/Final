@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Tree Houz Performance</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            *{
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+            }
+            body{
+                padding-bottom:60px;
+                background-color: #1a241b;
+                background: linear-gradient(rgba(0,0,0,0.45),rgba(0, 0, 0, 0.45)), url('img/jungle.jpeg');
+                background-repeat: no-repeat;
+                background-position: center top;;
+                background-size: auto 96vh;
+                overflow-x: hidden;
+            }
+            header nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background-color: #111612;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 20px 30px;
+            }
+            header nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 16px;
+            }
+            header nav a:hover {
+                color: #a8d5ad;
+            }
+            header nav p {
+                color: white;
+                text-decoration: underline;
+                font-weight: 800;
+                font-size: 16px;
+            }
+            .Center-Piece{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding: 40px 40px 20px 40px;
+                text-align: center;
+            }
+            .best-image{
+                width:25%;
+                height: 300px;
+                background-color: #ddd;
+                display: flex;
+                justify-content: center;
+                border: 1px solid #999;
+            }
+            .Logo{
+                align-self:flex-start;
+                margin-top:455px;
+                margin-bottom: 0;
+                color: white;
+                width: 45%;
+                padding:0 20px 12px 20px;
+            }
+            .Logo p{
+                margin: 4px 0;
+            }
+            .Gallery{
+                width:100%;
+                max-width:100%;
+                margin:0;
+                background: linear-gradient(rgba(0,0,0,0.45),rgba(0, 0, 0, 0.45));
+                color:#1a1a1a;
+                padding: 0 0 60px 0;
+                min-height:100vh;
+                display:flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .gallery-content{
+                display:flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: center;
+                gap:50px;
+                max-width:1100px;
+                width:90%;
+                margin:auto;
+            }
+            .gallery-info{
+                flex:1;
+                min-width:280px;
+                max-width:420px;
+                background-color: rgba(26,36,27,0.92);
+                color:white;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+                text-align: left;
+            }
+            .gallery-info h3{
+                margin-top: 0;
+                font-size: 1.6em;
+            }
+            .gallery-info .slogan{
+                font-style: italic;
+                color:#b7d4b9;
+                margin-bottom: 18px;
+            }
+            .gallery-info ul{
+                padding-left: 20px;
+                line-height: 1.8;
+                margin-bottom: 24px;
+            }
+            .prev, .next{
+                cursor: pointer;
+                position: absolute;
+                top: 50%;
+                transform:translateY(-50%);
+                padding:12px 16px;
+                color:white;
+                background-color: rgba(0,0,0,0.6);
+                border:none;
+                border-radius: 6px;
+                font-size: 18px;
+            }
+            .prev{
+                left:12px;
+            }
+            .next{
+                right:12px;
+            }
+            .best-image{
+                width: 25%;
+                height: 300px;
+                background-color: #ddd;
+                display: flex;
+                justify-content: center;
+                border: 3px solid rgba(255,255,255,0.85);
+                border-radius:15px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+                overflow: hidden;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .best-image:hover{
+                transform: scale(1.03);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            }
+            .best-image img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .Gallery h2{
+                width:100%;
+                background-color: #111111;
+                color: white;
+                text-align: center;
+                padding: 20px 0;
+                margin: 0;
+            }
+            .slideshow-container{
+                position:relative;
+                flex:1;
+                max-width:550px;
+                min-width:320px;
+            }
+            .slide img{
+                width:100%;
+                height:380px;
+                object-fit: cover;
+                border-radius:12px;
+                border:2px solid white;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            }
+            footer{
+                position: fixed;
+                bottom: 0;
+                left:0;
+                width: 100%;
+                background-color: #222;
+                color: white;
+                display:flex;
+                justify-content: space-between;
+                padding: 15px 40px;
+            }
+            footer a{
+                color: white;
+                text-decoration: none;
+                margin-right: 15px;
+            }
+            @media (max-width: 768px) {
+              nav {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px;
+              }
+          
+              .Center-Piece {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+              }
+          
+              .best-image {
+                width: 100%;
+                max-width: 340px;
+                height: 240px;
+              }
+          
+              .Logo {
+                width: 100%;
+                margin-top: 20px;
+                padding: 0 10px;
+              }
+          
+              .gallery-content {
+                flex-direction: column;
+                gap: 25px;
+                width: 95%;
+              }
+          
+              .gallery-info,
+              .slideshow-container {
+                width: 100%;
+                min-width: 0;
+                max-width: 100%;
+              }
+          
+              .slide img {
+                height: 240px;
+              }
+          
+              footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 12px 15px;
+                text-align: center;
+              }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <p>Homepage</p>
+                <a href="MeetTheLeaders.html">Meet The Leaders</a>
+                <a href="treeHouzBookings.html">Bookings</a>
+                <a href="membership.html">Membership</a>
+                <a href="signup.html">Sign-up Form</a>
+                <a href="feedback.html">Feedback</a>
+            </nav>
+        </header>
+        <section class = "Center-Piece">
+            <div class="best-image"><img src="img/coke.JPG" alt="Best Image"></div> 
+            
+            <div class="Logo">
+                <p>To empower every individual to move better, grow stronger, and build confidence through purposeful training, discipline, and consistency.</p>
+                <br>
+                <small> Scroll to view gallery </small>
+            </div>
+
+            <div class="best-image"><img src="img/IMG_9442.JPG" alt="Best Image"></div> 
+        </section>
+
+        <section class = "Gallery">
+            <h2>Main Gallery</h2>
+            <div class="gallery-content">
+                <div class="slideshow-container">
+                    <div class="slide"><img src="img/IMG_9157.JPG" alt="Gallery Image 1"></div>
+                    <div class="slide"><img src="img/IMG_9155.JPG" alt="Gallery Image 2"></div>
+                    <div class="slide"><img src="img/IMG_9202.JPG" alt="Gallery Image 3"></div>
+                    <div class="slide"><img src="img/IMG_9214.JPG" alt="Gallery Image 4"></div>
+                    <div class="slide"><img src="img/IMG_9277.JPG" alt="Gallery Image 5"></div>
+                    <div class="slide"><img src="img/IMG_9292.JPG" alt="Gallery Image 6"></div>
+
+                    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+                    <button class="next" onclick="changeSlide(1)">&#10095;</button>
+                </div>
+
+                
+
+                <div class="gallery-info">
+                    <h3>Welcome to The Jungle</h3>
+                    <p class="slogan">"Where Strength Takes Root."</p>
+                    <ul>
+                        <li>Strength Training, Stamina Training, and Recovery Programs </li>
+                        <li>Personal Training, Group Sessions, and Nutritional Guidance</li>
+                        <li>Kids Football Conditioning and Field Training</li>
+                        <li>Professional Development and Mentorship</li>
+                        <li>Community Engagement and Team Building Activities</li>
+                        <li>Personalized Fitness Assessments</li>
+                        <li>Progress Tracking and Reporting</li>
+                        <li>Access to Exclusive Content With Our Different Membership Tiers</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div>
+                <a href="https://www.instagram.com/treehouzperformance/"><img src="img/instaLogo.png" alt="Instagram Image" width="30"></a>
+                <a href="https://www.youtube.com/@JungleBoyz55"><img src="img/YouTLogo.png" alt="YouTube Image" width="35"></a>
+                <a href="https://www.facebook.com/mannieogletrees.thp"><img src="img/FBLogo.png" alt="Facebook Image" width="30"></a>
+                <a href="https://www.tiktok.com/@treehouzperformance?lang=en-GB"><img src="img/TTLogo.png" alt="TikTok Image" width="30"></a>
+            </div>
+            <div>
+                <p>&copy; 2026 Tree Houz Performance. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            let slideIndex = 0;
+            showSlide(slideIndex);
+
+            function changeSlide(n){
+                showSlide(slideIndex += n);
+            }
+            function showSlide(n){
+                let slides = document.getElementsByClassName("slide");
+                if(n >= slides.length) {slideIndex = 0;}
+                if(n < 0) {slideIndex = slides.length - 1;}
+                for(let i =0; i < slides.length; i++){
+                    slides[i].style.display = "none";
+                }
+                slides[slideIndex].style.display = "block";
+            }
+
+            setInterval(function(){
+                changeSlide(1);
+            }, 3000);
+        </script>
+    </body>
+</html>
