@@ -48,6 +48,45 @@
             padding-bottom: 12px;
             margin-bottom: 10px;
           }
+
+          /* Google sign-in + status */
+          #authBar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+          }
+          #googleBtn, #signOutBtn {
+            font: inherit;
+            font-weight: 600;
+            padding: 11px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+          }
+          #googleBtn {
+            background: #fff;
+            color: #212529;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+          }
+          #googleBtn:hover { background: #e9ecef; }
+          #signOutBtn {
+            background: none;
+            color: inherit;
+            border: 2px solid rgba(255,255,255,.4);
+            display: none;
+          }
+          #authStatus { margin: 0; font-size: .95rem; }
+          #formMsg { margin: 14px 0 0; min-height: 1.4em; font-weight: 600; }
+          #formMsg.error { color: #ffb4a6; }
+          #formMsg.ok { color: #b9e08a; }
+          #googleBtn:focus-visible, #signOutBtn:focus-visible {
+            outline: 3px solid #9cc95c; outline-offset: 2px;
+          }
+          input:disabled { opacity: .6; cursor: not-allowed; }
         </style>
     </head>
     <body>
@@ -70,15 +109,29 @@
             </div>
           </section>
             <section id="sign-form">
-                <form>
+                <form id="signupForm" novalidate>
                 <div class="container">
                     <h2>Sign-up Form:</h2> <br>
 
-                    <div class="textbox"><input type="text" name="fname" placeholder="First Name:*" required></div><br>
-                    <div class="textbox"><input type="text" name="lname" placeholder="Last Name:*" required></div><br>
-                    <div class="textbox"><input type="email" name="mail" placeholder="Email Address:*" required></div><br>
-                    <div class="textbox"><input type="text" name="pnumber" placeholder="Phone Number:*" required></div><br>
-                    <div class="textbox"><input type="number" min="0" max="122" name="age" placeholder="Age"></div> <br>
+                    <div id="authBar" aria-live="polite">
+                        <button type="button" id="googleBtn">
+                            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                                <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+                                <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/>
+                                <path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/>
+                                <path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.5-5.8c-2.1 1.4-4.8 2.3-8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/>
+                            </svg>
+                            Continue with Google
+                        </button>
+                        <p id="authStatus">Sign in with Google to join. It lets us save your membership to your account.</p>
+                        <button type="button" id="signOutBtn">Sign out</button>
+                    </div>
+
+                    <div class="textbox"><input type="text" id="fname" name="fname" placeholder="First Name:*" autocomplete="given-name" required></div><br>
+                    <div class="textbox"><input type="text" id="lname" name="lname" placeholder="Last Name:*" autocomplete="family-name" required></div><br>
+                    <div class="textbox"><input type="email" id="mail" name="mail" placeholder="Email Address:*" autocomplete="email" required></div><br>
+                    <div class="textbox"><input type="tel" id="pnumber" name="pnumber" placeholder="Phone Number:*" autocomplete="tel" required></div><br>
+                    <div class="textbox"><input type="number" id="age" min="0" max="122" name="age" placeholder="Age"></div> <br>
                     
                     <small>Your email and phone number will be used to accommodate your membership.</small>
                     
@@ -86,13 +139,14 @@
                         
                         <p> Which membership option would you like to get? </p>
                         <div class="radiobutton">
-					        <label><input type="radio" name="socialmedia" value="prey"> Prey</label><br>
-					        <label><input type="radio" name="socialmedia" value="pred"> Predator</label><br>
-					        <label><input type="radio" name="socialmedia" value="kotj"> King Of The Jungle</label><br>
+					        <label><input type="radio" name="membership" value="prey"> Prey</label><br>
+					        <label><input type="radio" name="membership" value="pred"> Predator</label><br>
+					        <label><input type="radio" name="membership" value="kotj"> King Of The Jungle</label><br>
                         </div><br>
                     </fieldset>
-                    <input type="submit" name="submit" value="Submit">
-                    <input type="reset" name="reset" value="Reset the form">  
+                    <input type="submit" id="submitBtn" name="submit" value="Submit">
+                    <input type="reset" name="reset" value="Reset the form">
+                    <p id="formMsg" role="status"></p>
                 </div>
                 </form>
             </section>
@@ -109,101 +163,132 @@
                 <p>&copy; 2026 Tree Houz Performance. All rights reserved.</p>
             </div>
         </footer>
-        <script>
-        /* son... how to clean the white background from the logotype images
-        document.addEventListener('DOMContentLoaded', () => {
-          document.querySelectorAll('.logotype').forEach((img) => {
-            const process = () => {
-              if (img.dataset.cleaned) return;
-              img.dataset.cleaned = 'true';
 
-              const canvas = document.createElement('canvas');
-              const ctx = canvas.getContext('2d');
-              const w = img.naturalWidth;
-              const h = img.naturalHeight;
-              canvas.width = w;
-              canvas.height = h;
-              ctx.drawImage(img, 0, 0);
+        <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+          from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+          from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-              const imgData = ctx.getImageData(0, 0, w, h);
-              const data = imgData.data;
+        // Same Firebase project as the bookings page
+        const firebaseConfig = {
+          apiKey: "AIzaSyBFbtUcBxmD6KKLDreni61zuj_01Dpmpvo",
+          authDomain: "treehouze-31678.firebaseapp.com",
+          projectId: "treehouze-31678",
+          storageBucket: "treehouze-31678.firebasestorage.app",
+          messagingSenderId: "692679325297",
+          appId: "1:692679325297:web:c30fd6af33cb8b04334dd0",
+          measurementId: "G-PX290YTFDY"
+        };
 
-              const isWhite = (idx) => {
-                return data[idx] > 235 && data[idx + 1] > 235 && data[idx + 2] > 235;
-              };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
 
-              // 1. Erase ALL white pixels in the upper 50% (clears trapped gaps between leaves/branches)
-              const halfH = Math.floor(h * 0.65);
-              for (let y = 0; y < halfH; y++) {
-                for (let x = 0; x < w; x++) {
-                  const pIdx = (y * w + x) * 4;
-                  if (isWhite(pIdx)) {
-                    data[pIdx + 3] = 0;
-                  }
-                }
-              }
+        const $ = id => document.getElementById(id);
+        const form = $("signupForm");
+        const googleBtn = $("googleBtn"), signOutBtn = $("signOutBtn");
+        const authStatus = $("authStatus"), formMsg = $("formMsg"), submitBtn = $("submitBtn");
 
-              // 2. Flood-fill from top-left (0,0) to erase the outer white background in the bottom 50%
-              // Preserves the white sticker outline around "TREE HOUZ" and "PERFORMANCE"
-              const visited = new Uint8Array(w * h);
-              const stack = [[0, 0]];
-              visited[0] = 1;
+        function setMsg(text, type) {
+          formMsg.textContent = text;
+          formMsg.className = type || "";
+        }
 
-              while (stack.length > 0) {
-                const [x, y] = stack.pop();
-                const pIdx = (y * w + x) * 4;
-                data[pIdx + 3] = 0;
-
-                const neighbors = [
-                  [x + 1, y], [x - 1, y],
-                  [x, y + 1], [x, y - 1]
-                ];
-
-                for (const [nx, ny] of neighbors) {
-                  if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
-                    const nPos = ny * w + nx;
-                    if (!visited[nPos] && isWhite(nPos * 4)) {
-                      visited[nPos] = 1;
-                      stack.push([nx, ny]);
-                    }
-                  }
-                }
-              }
-
-              // 3. Convert gray shadow ONLY in the bottom 15% of the image (y > 85% height)
-              const shadowStartY = Math.floor(h * 0.75);
-
-              for (let y = shadowStartY; y < h; y++) {
-                for (let x = 0; x < w; x++) {
-                  const i = (y * w + x) * 4;
-                  if (data[i + 3] === 0) continue;
-
-                  const r = data[i], g = data[i + 1], b = data[i + 2];
-                  const saturation = Math.max(r, g, b) - Math.min(r, g, b);
-
-                  if (saturation < 20) {
-                    const brightness = (r + g + b) / 3;
-                    if (brightness > 240) {
-                      data[i + 3] = 0;
-                    } else {
-                      data[i] = 0;
-                      data[i + 1] = 0;
-                      data[i + 2] = 0;
-                      data[i + 3] = Math.min(255, Math.round((255 - brightness) * 1.4));
-                    }
-                  }
-                }
-              }
-
-              ctx.putImageData(imgData, 0, 0);
-              img.src = canvas.toDataURL('image/png');
-            };
-
-            if (img.complete && img.naturalWidth > 0) process();
-            else img.onload = process;
-          });
+        // ---------- Google sign-in ----------
+        googleBtn.addEventListener("click", async () => {
+          setMsg("");
+          try {
+            await signInWithPopup(auth, provider);
+          } catch (err) {
+            console.error(err);
+            if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") return;
+            if (err.code === "auth/popup-blocked") setMsg("Your browser blocked the sign-in window. Allow pop-ups for this site and try again.", "error");
+            else if (err.code === "auth/unauthorized-domain") setMsg("This domain isn't authorized for sign-in yet. Add it in Firebase Authentication settings.", "error");
+            else setMsg("Google sign-in failed. Try again in a moment.", "error");
+          }
         });
-        */
-      </script>
+
+        signOutBtn.addEventListener("click", () => signOut(auth));
+
+        onAuthStateChanged(auth, async user => {
+          if (!user) {
+            googleBtn.style.display = "";
+            signOutBtn.style.display = "none";
+            authStatus.textContent = "Sign in with Google to join. It lets us save your membership to your account.";
+            $("mail").disabled = false;
+            return;
+          }
+
+          googleBtn.style.display = "none";
+          signOutBtn.style.display = "block";
+          authStatus.textContent = `Signed in as ${user.displayName || user.email}.`;
+
+          // Prefill from the Google profile (only fields still empty)
+          const parts = (user.displayName || "").trim().split(/\s+/);
+          if (!$("fname").value && parts[0]) $("fname").value = parts[0];
+          if (!$("lname").value && parts.length > 1) $("lname").value = parts.slice(1).join(" ");
+          if (user.email) { $("mail").value = user.email; $("mail").disabled = true; }
+
+          // Already a member?
+          try {
+            const existing = await getDoc(doc(db, "members", user.uid));
+            if (existing.exists()) {
+              setMsg("You've already signed up with this Google account.", "ok");
+            }
+          } catch (err) {
+            console.error(err);
+          }
+        });
+
+        // ---------- Save to Firestore ----------
+        form.addEventListener("submit", async e => {
+          e.preventDefault();
+          const user = auth.currentUser;
+
+          const data = {
+            firstName: $("fname").value.trim(),
+            lastName: $("lname").value.trim(),
+            email: (user?.email || $("mail").value).trim(),
+            phone: $("pnumber").value.trim(),
+            age: $("age").value === "" ? null : Number($("age").value),
+            membership: (form.querySelector('input[name="membership"]:checked') || {}).value || ""
+          };
+
+          if (!user) return setMsg("Sign in with Google first.", "error");
+          if (!data.firstName) return setMsg("Enter your first name.", "error");
+          if (!data.lastName) return setMsg("Enter your last name.", "error");
+          if (!/^\S+@\S+\.\S+$/.test(data.email)) return setMsg("Enter a valid email address.", "error");
+          if (data.phone.replace(/\D/g, "").length < 7) return setMsg("Enter a valid phone number.", "error");
+          if (data.age !== null && (!Number.isInteger(data.age) || data.age < 0 || data.age > 122)) return setMsg("Enter an age between 0 and 122.", "error");
+          if (!data.membership) return setMsg("Choose a membership option.", "error");
+
+          submitBtn.disabled = true;
+          setMsg("Saving...");
+          try {
+            // One document per Google account. Rules allow create only, so duplicates are rejected.
+            await setDoc(doc(db, "members", user.uid), {
+              ...data,
+              uid: user.uid,
+              createdAt: serverTimestamp()
+            });
+            setMsg("You're in! Welcome to the jungle.", "ok");
+            form.reset();
+            // Re-apply the Google profile after reset
+            $("mail").value = user.email || "";
+          } catch (err) {
+            console.error(err);
+            if (err.code === "permission-denied") {
+              setMsg("This Google account has already signed up.", "error");
+            } else {
+              setMsg("Something went wrong and your sign-up wasn't saved. Try again in a moment.", "error");
+            }
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+        </script>
     </body>
 </html>
